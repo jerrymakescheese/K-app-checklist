@@ -1,7 +1,7 @@
-# k-app-check 🛡️
+# K-app-checklist 🛡️
 
-> **한국 1인 개발자·앱/SaaS 창업가를 위한 출시 전 원클릭 보안 & 규정 점검 Agent Skill**  
-> 혼자 만들고 배포할 때 놓치기 쉬운 보안 구멍·요금 폭탄·규정 리스크를 **전문가 자문 전에 먼저 걸러내기 위해** 만들었습니다.
+> **한국 1인 개발자·앱/SaaS 창업가를 위한 올인원 출시 전 보안 · 규정 · 스토어 반려(리젝) 예방 Agent Skill**  
+> 혼자 만들고 배포할 때 놓치기 쉬운 보안 구멍·요금 폭탄·규정 리스크·스토어 심사 반려 사유를 **출시 전 및 전문가 자문 전에 먼저 걸러내기 위해** 만들었습니다.
 
 [![Agent Skills Standard](https://img.shields.io/badge/Agent%20Skills-Standard-blue)](https://agentskills.io)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
@@ -26,7 +26,7 @@
 ## 🎯 핵심 목적: 전문가 자문 전, 더 정확한 솔루션을 얻기 위해
 
 변호사·변리사·보안 전문가에게 백지 상태로 자문을 요청하면 기초 현황 파악에만 많은 시간과 비용이 쓰입니다.  
-`k-app-check`는 **전문가 자문을 대체하지 않습니다.** 대신 자문 전 단계에서 다음을 해결합니다.
+`K-app-checklist`는 **전문가 자문을 대체하지 않습니다.** 대신 자문 전 단계에서 다음을 해결합니다.
 
 1. **명백한 기술적 지뢰 먼저 제거** — 시크릿 유출, 하드코딩, 열린 DB 규칙, OTP/이중보안 누락을 스스로 정리합니다.
 2. **내 서비스에 걸리는 쟁점만 압축** — 개인정보·결제·라이선스 중 실제 확인이 필요한 포인트만 뽑아냅니다.
@@ -34,7 +34,7 @@
 
 ---
 
-## 🛡️ 무엇을 점검하나요? (8대 핵심 영역)
+## 🛡️ 무엇을 점검하나요? (9대 올인원 영역)
 
 | 영역 | 주요 점검 내용 |
 | :--- | :--- |
@@ -44,8 +44,9 @@
 | **4. 프롬프트 인젝션 & AI 보안** | 시스템/유저 프롬프트 분리, 외부 문서·크롤링 간접 인젝션 격리, Tool Call 검증, 멀티테넌트 격리 |
 | **5. 대시보드 OTP & 이중 보안** | 관리자 OTP(2단계 인증), HMAC-SHA256 + `timingSafeEqual` 서명 토큰·링크, 프론트+API+DB 이중 방어, 로그인 알림·IP 차단, 메일 HTML 이스케이프, `/docs` 차단 |
 | **6. 콘솔·공급망·백업·이메일** | Google Play/Cloud·App Store Connect 계정 MFA/Passkey, API 키 제한, 서명 키 보관, AI 바이브코딩 패키지·MCP 권한, DB 자동 백업(PITR), HTTP 보안 헤더, 도메인 `SPF`/`DKIM`/`DMARC` |
-| **7. 한국·글로벌 규정 & 스토어** | 개정 PIPA(계약 이행 vs 선택 동의), **탈퇴 시 즉시 파기 vs 5년 분리 보관**, 전자상거래법(구독 14/30일 고지·다크패턴 금지), 위치정보법, GDPR(Google UMP), Apple ATT·`PrivacyInfo.xcprivacy` |
-| **8. 오픈소스 라이선스** | 상용 서비스 내 `GPL` / `AGPL` / `SSPL` 전파성 패키지 혼입 여부 |
+| **7. 한국·글로벌 규정** | 개정 PIPA(계약 이행 vs 선택 동의), **탈퇴 시 즉시 파기 vs 5년 분리 보관**, 전자상거래법(구독 14/30일 고지·다크패턴 금지), 위치정보법, GDPR(Google UMP) |
+| **8. 스토어 반려(리젝) 사전 예방** | App Store(계정 삭제·데모 계정·IAP 우회·단순 웹뷰·ATT/`PrivacyInfo`·UGC 신고/차단·구독 문구) & Google Play(비공개 테스트·웹 삭제 URL·Data Safety·민감 권한·Target SDK) |
+| **9. 오픈소스 라이선스** | 상용 서비스 내 `GPL` / `AGPL` / `SSPL` 전파성 패키지 혼입 여부 |
 
 ---
 
@@ -55,17 +56,17 @@
 
 ```bash
 # 1) 글로벌 스킬 설치 (Antigravity / Gemini)
-cp -r k-app-check ~/.gemini/config/skills/k-app-check
+cp -r K-app-checklist ~/.gemini/config/skills/k-app-checklist
 
 # 2) 프로젝트 로컬 스킬 설치 (Claude Code / Cursor / Antigravity)
-cp -r k-app-check ./.agents/skills/k-app-check
+cp -r K-app-checklist ./.agents/skills/k-app-checklist
 
 # 3) AI 없이 터미널에서 단독 빠른 스캔 실행
 bash scripts/quick_scan.sh /path/to/your/project
 ```
 
 ### 💬 이렇게 물어보세요
-* *"출시 전에 `k-app-check`으로 내 프로젝트 보안이랑 개인정보 규정 점검해 줘"*
+* *"출시 전에 `k-app-checklist`로 내 프로젝트 보안·규정·스토어 반려 사유 전체 점검해 줘"*
 * *"관리자 대시보드에 하드코딩, OTP 누락, 이중보안 구멍 없는지 체크해 줘"*
 * *"변호사·변리사 자문 전에 개인정보랑 오픈소스 라이선스 쟁점만 정리해 줘"*
 
@@ -89,15 +90,17 @@ bash scripts/quick_scan.sh /path/to/your/project
 ## 📁 구조
 
 ```text
-k-app-check/
-├── SKILL.md                          # Agent Skill 진입점 (4단계 점검 워크플로우)
+K-app-checklist/
+├── SKILL.md                             # Agent Skill 진입점 (4단계 점검 워크플로우)
 ├── scripts/
-│   └── quick_scan.sh                 # 크로스플랫폼 정적 보안 스캐너 (의존성 없음)
+│   └── quick_scan.sh                    # 크로스플랫폼 정적 보안 스캐너 (의존성 없음)
 ├── references/
-│   ├── checklist-security.md         # 보안·프롬프트 인젝션·대시보드·콘솔·공급망·백업 체크리스트
-│   └── checklist-k-compliance.md     # 개정 PIPA·탈퇴 파기·전자상거래법·위치정보법·GDPR·라이선스
+│   ├── checklist-security.md            # 보안·프롬프트 인젝션·대시보드·콘솔·공급망·백업 체크리스트
+│   ├── checklist-k-compliance.md        # 개정 PIPA·탈퇴 파기·전자상거래법·위치정보법·GDPR·라이선스
+│   └── checklist-store-rejections.md    # App Store · Google Play 주요 반려(리젝) 사유 & 해결 가이드
+├── CONTRIBUTING.md                      # 3분 PR 기여 가이드
 ├── README.md
-└── LICENSE                           # MIT License
+└── LICENSE                              # MIT License
 ```
 
 ---
@@ -118,8 +121,8 @@ k-app-check/
 
 ## 🤝 Contributing
 
-`k-app-check`는 1인 개발자 커뮤니티가 함께 키우는 MIT 오픈소스입니다.  
-새로운 결제사/BaaS 보안 패턴, `quick_scan.sh` 탐지 규칙 개선, 최신 스토어·법령 변경 사항 등 어떤 PR과 이슈도 환영합니다.
+`K-app-checklist`는 1인 개발자 커뮤니티가 함께 키우는 MIT 오픈소스입니다!  
+실제로 겪으신 **App Store/Google Play 반려 사례 1줄**, 국내 결제사/BaaS 보안 팁, `quick_scan.sh` 탐지 규칙 등 어떤 작은 PR도 환영합니다. 자세한 방법은 [CONTRIBUTING.md](./CONTRIBUTING.md)를 참고해 주세요.
 
 ---
 

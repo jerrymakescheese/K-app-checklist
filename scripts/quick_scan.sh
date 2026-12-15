@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# k-app-check quick_scan.sh
+# K-app-checklist quick_scan.sh
 # 1인 개발자·인디 메이커를 위한 의존성 0개 출시 전 정적 보안 스캐너
 # 사용법: bash quick_scan.sh [프로젝트_경로]
 
@@ -61,7 +61,7 @@ RULES = [
 ]
 
 print("==========================================")
-print(" k-app-check 빠른 보안 스캔")
+print(" K-app-checklist 빠른 보안 스캔")
 print(f" 대상 경로: {target}")
 print("==========================================\n")
 
